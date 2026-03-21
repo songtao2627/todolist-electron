@@ -1,8 +1,8 @@
 {
   "name": "todolist-electron",
   "version": "1.0.0",
-  "description": "中文Todo List应用 - Electron框架",
-  "main": "main.js",
+  "description": "中文 Todo List 应用 - Electron 框架",
+  "main": "src/main.js",
   "scripts": {
     "start": "electron .",
     "build": "electron-builder",
