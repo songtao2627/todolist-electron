@@ -8,7 +8,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -24,13 +23,17 @@
     }
   </style>
 
-  <div class="container">
+  <div class="container floating-widget">
     <header class="page-header">
       <div class="drag-handle"></div>
       <div class="title-row">
         <div class="title-left">
-          <button class="pin-btn active" id="pinBtn" title="置顶"></button>
-          <h1 class="page-title">TodoList</h1>
+          <button class="pin-btn active" id="pinBtn" title="置顶">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4.76z"/>
+            </svg>
+          </button>
+          <h1 class="page-title">悬浮待办小窗</h1>
         </div>
         <div class="window-controls">
           <button class="win-btn close" id="closeBtn" title="隐藏到托盘">
@@ -41,7 +44,7 @@
           </button>
         </div>
       </div>
-      <p class="page-subtitle">简洁高效的待办事项管理工具</p>
+      <p class="page-subtitle">高透明毛玻璃风格，深浅阴影 + 细白描边 + 微交互</p>
     </header>
 
     <section>
@@ -84,7 +87,7 @@
         <div id="taskList" class="task-list"></div>
         <div id="emptyState" class="empty-state">
           <svg class="empty-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2"></path>
           </svg>
           <p class="empty-title">暂无待办事项</p>
           <p class="empty-description">添加你的第一个任务开始使用吧。</p>
