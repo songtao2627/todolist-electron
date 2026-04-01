@@ -1,0 +1,100 @@
+/* Header component styles */
+.app-titlebar {
+  height: var(--app-titlebar-height, 43px);
+  background: var(--bg-titlebar);
+  backdrop-filter: blur(var(--glass-blur, 18px));
+  -webkit-backdrop-filter: blur(var(--glass-blur, 18px));
+  border-bottom: 1px solid var(--glass-border);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding: 8px 10px 8px;
+}
+
+.title-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.page-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-main);
+  margin: 0;
+}
+
+
+
+.title-row-center-spacer {
+  flex: 1;
+}
+
+.window-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme-select-header {
+  background: var(--bg-bento-card);
+  border: 1px solid var(--glass-border);
+  color: var(--text-main);
+  padding: 4px 8px;
+  border-radius: var(--radius-task);
+  font-size: 12px;
+  cursor: pointer;
+  outline: none;
+}
+
+.theme-select-header:focus {
+  border-color: var(--brand-primary);
+}
+
+.win-btn,
+.pin-btn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: var(--radius-task);
+  background: transparent;
+  color: var(--text-main);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.win-btn:hover,
+.pin-btn:hover {
+  background: var(--bg-bento-card);
+}
+
+.win-btn svg,
+.pin-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.win-btn.close:hover {
+  background: rgba(239, 68, 68, 0.2);
+  color: var(--color-error);
+}
+
+.pin-btn.active {
+  color: var(--brand-primary);
+}
+
+.window-controls-divider {
+  width: 1px;
+  height: 16px;
+  background: var(--glass-border);
+  margin: 0 4px;
+}

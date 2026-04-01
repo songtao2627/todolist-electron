@@ -1,0 +1,218 @@
+/* TaskDetail Panel styles */
+
+/* 二级屏幕基础样式 */
+.secondary-screen {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-height: 0;
+  pointer-events: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+  opacity: 0;
+  visibility: hidden;
+  background: transparent;
+  transform: translateX(100%);
+  transition: transform var(--transition-smooth);
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: 400px;
+  background: var(--bg-app);
+  z-index: 100;
+  padding: var(--space-md);
+}
+
+.secondary-screen.open {
+  display: flex;
+  pointer-events: auto;
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}
+
+.secondary-screen__header {
+  flex-shrink: 0;
+}
+
+.secondary-screen__section {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* 详情面板特定样式 */
+.task-detail-panel {
+  /* 继承 secondary-screen 样式 */
+}
+
+.detail-form-shell {
+  display: contents;
+}
+
+.detail-section {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  min-height: fit-content;
+}
+
+.detail-card {
+  margin-bottom: 0;
+  transition: box-shadow var(--transition-smooth);
+}
+
+.detail-card:hover {
+  box-shadow: var(--shadow-float);
+}
+
+.detail-editor-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-bento);
+}
+
+.detail-meta-card,
+.detail-actions-card {
+  flex-shrink: 0;
+  border-radius: var(--radius-bento);
+}
+
+.detail-card-header {
+  flex-shrink: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--text-muted) 10%, transparent);
+}
+
+.detail-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 14px 14px;
+}
+
+.detail-form-group {
+  margin-bottom: 0;
+}
+
+.detail-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.detail-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  color: var(--text-main);
+  background: var(--bg-task-item);
+  border: var(--glass-border);
+  border-radius: var(--radius-task);
+  overflow-y: hidden;
+  resize: none;
+  min-height: 180px;
+  transition:
+    border-color var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.detail-textarea:focus {
+  border: var(--glass-border-hover);
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-primary) 22%, transparent);
+}
+
+.detail-select {
+  width: 100%;
+  padding: 10px 28px 10px 10px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  color: var(--text-main);
+  background-color: var(--bg-task-item);
+  border: var(--glass-border);
+  border-radius: var(--radius-task);
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236B6B70' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+}
+
+.dark .detail-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239E9EA5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+}
+
+.detail-select:focus {
+  border: var(--glass-border-hover);
+  outline: none;
+}
+
+.detail-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.detail-checkbox {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--brand-primary);
+  cursor: pointer;
+}
+
+.detail-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.detail-info-item {
+  min-width: 0;
+}
+
+.detail-info {
+  font-size: 0.9rem;
+  color: var(--text-main);
+  padding: 10px 12px;
+  background: color-mix(in srgb, var(--bg-task-item) 88%, transparent);
+  border: var(--glass-border);
+  border-radius: var(--radius-task);
+}
+
+.detail-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+}
+
+.detail-actions .btn {
+  flex: 0 0 auto;
+  min-width: 112px;
+  padding: 10px 16px;
+  font-size: 0.9rem;
+}
+
+.detail-actions .btn-primary {
+  margin-left: auto;
+}
+
+/* 响应式 */
+@media (max-width: 480px) {
+  .secondary-screen {
+    max-width: 100%;
+  }
+}

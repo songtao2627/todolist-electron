@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>标题栏方案 — 可交互 Demo</title>
+    <style>
+      :root {
+        --bg: #0f0f14;
+        --panel: #18181f;
+        --border: #2e2e3a;
+        --text: #ececf1;
+        --muted: #8e8e9a;
+        --accent: #8e2de2;
+        --accent2: #4a00e0;
+        --bar: #3d3d4d;
+        --side: #252432;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 20px 24px 48px;
+        font-family:
+          'Segoe UI',
+          system-ui,
+          -apple-system,
+          sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.45;
+        font-size: 14px;
+      }
+      h1 {
+        font-size: 1.35rem;
+        margin: 0 0 6px;
+      }
+      .sub {
+        color: var(--muted);
+        margin: 0 0 20px;
+        max-width: 640px;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(280px, 340px) 1fr;
+        gap: 24px;
+        align-items: start;
+        max-width: 1100px;
+      }
+      @media (max-width: 820px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+      }
+      .controls {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px 18px;
+        position: sticky;
+        top: 16px;
+      }
+      .controls h2 {
+        margin: 0 0 12px;
+        font-size: 0.95rem;
+        color: var(--accent);
+      }
+      fieldset {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        margin: 0 0 12px;
+        padding: 10px 12px 12px;
+      }
+      legend {
+        padding: 0 6px;
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+      label.opt {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        margin: 6px 0;
+        cursor: pointer;
+        font-size: 0.88rem;
+      }
+      label.opt input {
+        margin-top: 3px;
+      }
+      label.opt span strong {
+        color: #c4b5fd;
+        font-weight: 600;
+      }
+      .presets {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 14px;
+      }
+      button.preset {
+        background: rgba(142, 45, 226, 0.2);
+        border: 1px solid rgba(142, 45, 226, 0.45);
+        color: #e9d5ff;
+        padding: 6px 10px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 0.8rem;
+      }
+      button.preset:hover {
+        background: rgba(142, 45, 226, 0.35);
+      }
+      .toggle-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+        flex-wrap: wrap;
+      }
+      .seg {
+        display: inline-flex;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .seg button {
+        background: transparent;
+        border: none;
+        color: var(--muted);
+        padding: 8px 14px;
+        cursor: pointer;
+        font-size: 0.85rem;
+      }
+      .seg button.active {
+        background: rgba(142, 45, 226, 0.35);
+        color: #fff;
+      }
+      .code-out {
+        margin-top: 12px;
+        padding: 10px 12px;
+        background: rgba(0, 0, 0, 0.35);
+        border-radius: 8px;
+        font-family: ui-monospace, monospace;
+        font-size: 0.8rem;
+        color: #a5b4fc;
+        word-break: break-all;
+      }
+
+      /* —— 演示窗 —— */
+      .demo-wrap {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 16px;
+      }
+      .demo-wrap h2 {
+        margin: 0 0 12px;
+        font-size: 1rem;
+      }
+      .fake-window {
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        overflow: hidden;
+        background: #1a1a22;
+        max-width: 520px;
+        margin: 0 auto;
+        box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+      }
+      .fw-inner {
+        position: relative;
+        min-height: 168px;
+        transition: min-height 0.35s ease;
+      }
+      .fw-top {
+        transition:
+          opacity 0.3s ease,
+          max-height 0.35s ease,
+          transform 0.35s ease;
+      }
+      .fw-top.is-hidden {
+        opacity: 0;
+        max-height: 0 !important;
+        overflow: hidden;
+        pointer-events: none;
+        transform: translateY(-6px);
+      }
+      .row {
+        display: flex;
+        align-items: stretch;
+        min-height: 32px;
+      }
+      .bar-main {
+        background: linear-gradient(180deg, #505060, var(--bar));
+        flex: 1;
+        display: flex;
+        align-items: center;
+        padding: 0 10px;
+        font-size: 11px;
+        color: #ddd;
+        gap: 8px;
+      }
+      .bar-main b {
+        color: #fff;
+      }
+      .bar-ctrl {
+        background: #353542;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 0 8px;
+        font-size: 9px;
+        color: #aaa;
+      }
+      .bar-thin {
+        height: 5px;
+        background: #3a3a48;
+        border-bottom: 1px solid var(--border);
+      }
+      .bar-full {
+        background: linear-gradient(135deg, var(--accent2), var(--accent));
+        min-height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 10px;
+        font-size: 11px;
+        font-weight: 600;
+        color: #fff;
+      }
+      .bar-full .ttl {
+        flex: 1;
+        text-align: center;
+      }
+      .bar-full .ttl.left {
+        text-align: left;
+      }
+      .bar-pill-row {
+        background: linear-gradient(135deg, #3a2d55, #2a2538);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 10px;
+        font-size: 10px;
+        color: #eee;
+      }
+      .pill {
+        background: rgba(255, 255, 255, 0.12);
+        padding: 4px 8px;
+        border-radius: 6px;
+        white-space: nowrap;
+      }
+      .pill-center {
+        flex: 1;
+        text-align: center;
+        font-weight: 600;
+      }
+      .ctrl-inline {
+        font-size: 9px;
+        opacity: 0.9;
+        white-space: nowrap;
+      }
+      .ctrl-left {
+        font-size: 9px;
+        padding: 4px 8px;
+      }
+      .float-corner {
+        position: absolute;
+        right: 8px;
+        bottom: 8px;
+        background: #2d2d38;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 4px 8px;
+        font-size: 9px;
+        color: #aaa;
+        z-index: 5;
+      }
+      .fw-body {
+        display: flex;
+        min-height: 110px;
+        position: relative;
+      }
+      .pane-l {
+        flex: 1;
+        padding: 10px;
+        font-size: 10px;
+        color: var(--muted);
+        background: rgba(255, 255, 255, 0.03);
+      }
+      .pane-r {
+        width: 38%;
+        min-width: 112px;
+        max-width: 160px;
+        background: var(--side);
+        border-left: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+      }
+      .pane-r.is-off {
+        transform: translateX(102%);
+      }
+      .side-head {
+        font-size: 10px;
+        font-weight: 600;
+        color: #fff;
+        padding: 8px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .side-body {
+        padding: 8px;
+        font-size: 9px;
+        color: var(--muted);
+        flex: 1;
+      }
+      .hint {
+        margin-top: 12px;
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <h1>标题栏方案 · 可交互 Demo</h1>
+    <p class="sub">
+      左侧选择 <strong>M / T / C</strong> 或点推荐组合；右侧演示窗可切换「主界面」与「侧栏打开」，观察顶栏形变与侧栏滑入。选好后把底部
+      <strong>当前组合</strong> 发我即可。
+    </p>
+
+    <div class="layout">
+      <div class="controls">
+        <h2>参数</h2>
+        <fieldset>
+          <legend>主标题栏形变 M</legend>
+          <label class="opt"
+            ><input type="radio" name="m" value="1" checked />
+            <span><strong>M1</strong> 整块让位（原栏消失）</span></label
+          >
+          <label class="opt"
+            ><input type="radio" name="m" value="2" /> <span><strong>M2</strong> 顶缘细条（仅拖拽缝）</span></label
+          >
+          <label class="opt"
+            ><input type="radio" name="m" value="3" /> <span><strong>M3</strong> 左上胶囊 + 中间给新标题</span></label
+          >
+          <label class="opt"
+            ><input type="radio" name="m" value="4" /> <span><strong>M4</strong> 仅保留控件条（无大字）</span></label
+          >
+        </fieldset>
+        <fieldset>
+          <legend>新窗标题位置 T</legend>
+          <label class="opt"
+            ><input type="radio" name="t" value="1" /> <span><strong>T1</strong> 仅侧栏顶（~320px 内）</span></label
+          >
+          <label class="opt"
+            ><input type="radio" name="t" value="2" checked />
+            <span><strong>T2</strong> 全窗宽一条「新建任务」</span></label
+          >
+          <label class="opt"
+            ><input type="radio" name="t" value="3" /> <span><strong>T3</strong> 同 T2，侧栏内不再重复标题行</span></label
+          >
+        </fieldset>
+        <fieldset>
+          <legend>主题 / 置顶 / 隐藏 C</legend>
+          <label class="opt"
+            ><input type="radio" name="c" value="1" checked />
+            <span><strong>C1</strong> 仍在顶栏右侧</span></label
+          >
+          <label class="opt"
+            ><input type="radio" name="c" value="2" /> <span><strong>C2</strong> 收到左上角 / 胶囊旁</span></label
+          >
+          <label class="opt"
+            ><input type="radio" name="c" value="3" /> <span><strong>C3</strong> 顶栏只留关侧栏；其余托盘</span></label
+          >
+          <label class="opt"
+            ><input type="radio" name="c" value="4" /> <span><strong>C4</strong> 右下角浮动小条</span></label
+          >
+        </fieldset>
+        <div class="presets">
+          <span style="width: 100%; font-size: 0.8rem; color: var(--muted)">一键套用：</span>
+          <button type="button" class="preset" data-p="1">推荐① M1+T2+C1</button>
+          <button type="button" class="preset" data-p="2">推荐② M1+T1+C1</button>
+          <button type="button" class="preset" data-p="3">推荐③ M3+T2+C1</button>
+          <button type="button" class="preset" data-p="4">推荐④ M2+T2+C2</button>
+        </div>
+        <div class="code-out" id="codeOut">M1 + T2 + C1</div>
+      </div>
+
+      <div class="demo-wrap">
+        <h2>演示窗</h2>
+        <div class="toggle-row">
+          <span style="color: var(--muted); font-size: 0.85rem">状态：</span>
+          <div class="seg" id="segState">
+            <button type="button" data-state="home" class="active">主界面</button>
+            <button type="button" data-state="open">侧栏打开</button>
+          </div>
+        </div>
+        <div class="fake-window" id="fakeWindow">
+          <div class="fw-inner" id="fwInner"></div>
+        </div>
+        <p class="hint">提示：切到「侧栏打开」可看到当前 M/T/C 组合；再切回「主界面」对比形变。</p>
+      </div>
+    </div>
+
+    <script>
+      ;(function () {
+        const PRESETS = {
+          1: { m: '1', t: '2', c: '1' },
+          2: { m: '1', t: '1', c: '1' },
+          3: { m: '3', t: '2', c: '1' },
+          4: { m: '2', t: '2', c: '2' }
+        }
+
+        let uiState = 'home'
+
+        function getMtc() {
+          return {
+            m: document.querySelector('input[name="m"]:checked')?.value ?? '1',
+            t: document.querySelector('input[name="t"]:checked')?.value ?? '2',
+            c: document.querySelector('input[name="c"]:checked')?.value ?? '1'
+          }
+        }
+
+        function controlsHtml(c, variant) {
+          const full = '主题·置顶·隐藏'
+          if (c === '1') return `<span class="ctrl-inline">${full} · ✕</span>`
+          if (c === '2') return `<span class="ctrl-left">${full}</span>`
+          if (c === '3') return `<span class="ctrl-inline">✕ 关侧栏</span>`
+          return ''
+        }
+
+        function renderHome() {
+          return `
+          <div class="fw-top" id="fwTopMain">
+            <div class="row">
+              <div class="bar-main"><b>悬浮待办小窗</b></div>
+              <div class="bar-ctrl">主题 置顶 隐藏</div>
+            </div>
+          </div>
+          <div class="fw-body">
+            <div class="pane-l">待办列表区域（主界面无右侧表单）</div>
+            <div class="pane-r is-off" aria-hidden="true">
+              <div class="side-head">（侧栏未打开）</div>
+              <div class="side-body">—</div>
+            </div>
+          </div>`
+        }
+
+        function renderOpen(m, t, c) {
+          const rows = []
+          const showFloat = c === '4'
+
+          if (m === '2') rows.push(`<div class="bar-thin" title="拖拽细条"></div>`)
+
+          if (m === '3') {
+            const mid = t === '1' ? '（标题在右侧栏）' : '新建任务'
+            const ctr =
+              c === '2'
+                ? `<span class="ctrl-left">主题·置顶·隐藏</span>`
+                : c === '1' || c === '3'
+                  ? `<span class="ctrl-inline">${c === '3' ? '✕' : '主题·置顶·隐藏 · ✕'}</span>`
+                  : ''
+            rows.push(`<div class="bar-pill-row">
+              <span class="pill">悬浮待办</span>
+              <div class="pill-center">${mid}</div>
+              ${ctr}
+            </div>`)
+          }
+
+          if (m === '4') {
+            rows.push(`<div class="row">
+              <div class="bar-main" style="background:#2a2a32;justify-content:flex-end;color:#666;font-size:10px">（无大标题）</div>
+              <div class="bar-ctrl">主题 置顶 隐藏</div>
+            </div>`)
+          }
+
+          const needFullTitle =
+            (t === '2' || t === '3') &&
+            !(m === '3' && t !== '1') &&
+            !(m === '4' && t === '1')
+
+          if (m === '3' && (t === '2' || t === '3')) {
+            /* M3 已含中间标题，不再加全宽条 */
+          } else if (needFullTitle) {
+            const ctr = controlsHtml(c, 'full')
+            const extra = c === '4' ? '' : ctr
+            rows.push(`<div class="bar-full">
+              <span class="ttl">${t === '3' ? '新建任务（全窗宽）' : '新建任务'}</span>
+              ${extra}
+            </div>`)
+          }
+
+          if (m === '1' && t === '1') {
+            /* 顶区无全宽条 */
+          }
+
+          if (m === '1' && (t === '2' || t === '3') && rows.length === 0) {
+            rows.push(`<div class="bar-full">
+              <span class="ttl">${t === '3' ? '新建任务' : '新建任务'}</span>
+              ${c === '4' ? '' : controlsHtml(c, 'full')}
+            </div>`)
+          }
+
+          if (m === '2' && (t === '2' || t === '3') && !rows.some(r => r.includes('bar-full'))) {
+            rows.push(`<div class="bar-full"><span class="ttl">新建任务</span>${c === '4' ? '' : controlsHtml(c, 'full')}</div>`)
+          }
+
+          if (m === '4' && (t === '2' || t === '3')) {
+            if (!rows.some(r => r.includes('bar-full'))) {
+              rows.push(`<div class="bar-full"><span class="ttl">新建任务</span>${c === '4' ? '' : controlsHtml(c, 'full')}</div>`)
+            }
+          }
+
+          const topHtml = rows.join('')
+
+          const sideHasHead = t === '1' || (t === '2' && false)
+          const sideHead =
+            t === '1'
+              ? `<div class="side-head"><span>新建任务</span><span>✕</span></div>`
+              : t === '3'
+                ? ``
+                : `<div class="side-head" style="opacity:.35;font-weight:400">（T2 标题在顶栏）</div>`
+
+          const sideBody =
+            t === '3'
+              ? '任务内容、优先级…（无第二行标题）'
+              : '表单字段、保存…'
+
+          return `
+          ${topHtml}
+          <div class="fw-body">
+            <div class="pane-l">列表区 · ${m === '1' ? '原主标题栏已让出' : '布局随 M 变化'}</div>
+            <div class="pane-r" id="paneR">
+              ${t === '3' ? '' : sideHead}
+              <div class="side-body">${sideBody}</div>
+            </div>
+            ${showFloat ? '<div class="float-corner">主题·置顶·隐藏</div>' : ''}
+          </div>`
+        }
+
+        function render() {
+          const el = document.getElementById('fwInner')
+          const { m, t, c } = getMtc()
+          document.getElementById('codeOut').textContent = `M${m} + T${t} + C${c}`
+
+          if (uiState === 'home') {
+            el.innerHTML = renderHome()
+            return
+          }
+          el.innerHTML = renderOpen(m, t, c)
+          requestAnimationFrame(() => {
+            const pr = document.getElementById('paneR')
+            if (pr) {
+              pr.classList.add('is-off')
+              void pr.offsetWidth
+              pr.classList.remove('is-off')
+            }
+          })
+        }
+
+        document.querySelectorAll('input[name="m"], input[name="t"], input[name="c"]').forEach(inp => {
+          inp.addEventListener('change', render)
+        })
+
+        document.querySelectorAll('.preset').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const p = PRESETS[btn.dataset.p]
+            if (!p) return
+            document.querySelector(`input[name="m"][value="${p.m}"]`).checked = true
+            document.querySelector(`input[name="t"][value="${p.t}"]`).checked = true
+            document.querySelector(`input[name="c"][value="${p.c}"]`).checked = true
+            render()
+          })
+        })
+
+        document.getElementById('segState').addEventListener('click', e => {
+          const b = e.target.closest('button[data-state]')
+          if (!b) return
+          uiState = b.dataset.state
+          b.parentElement.querySelectorAll('button').forEach(x => x.classList.remove('active'))
+          b.classList.add('active')
+          render()
+        })
+
+        render()
+      })()
+    </script>
+  </body>
+</html>

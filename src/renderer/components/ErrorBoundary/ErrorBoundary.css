@@ -1,0 +1,86 @@
+/* Error Boundary styles */
+
+.error-boundary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: var(--space-lg);
+  background: var(--bg-app);
+}
+
+.error-boundary__content {
+  text-align: center;
+  max-width: 500px;
+  padding: var(--space-xl);
+  background: var(--bg-bento-card);
+  border-radius: var(--radius-bento);
+  border: var(--glass-border);
+  box-shadow: var(--shadow-float);
+}
+
+.error-boundary__icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto var(--space-lg);
+  color: var(--color-error);
+}
+
+.error-boundary__icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.error-boundary__title {
+  margin: 0 0 var(--space-md);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.error-boundary__message {
+  margin: 0 0 var(--space-lg);
+  font-size: 1rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.error-boundary__details {
+  text-align: left;
+  margin-bottom: var(--space-lg);
+  padding: var(--space-md);
+  background: var(--bg-task-item);
+  border-radius: var(--radius-task);
+  border: var(--glass-border);
+}
+
+.error-boundary__details summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--text-main);
+  margin-bottom: var(--space-sm);
+}
+
+.error-boundary__stack {
+  font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+  padding: var(--space-sm);
+  background: var(--bg-task-item);
+  border-radius: var(--radius-task);
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.error-boundary__actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-md);
+}
+
+.error-boundary__actions .btn {
+  min-width: 120px;
+}

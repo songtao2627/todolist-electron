@@ -1,0 +1,52 @@
+/* Stats component styles */
+.stats-card {
+  padding: 10px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 8px 4px;
+  border-radius: var(--radius-task);
+  background: color-mix(in srgb, var(--text-main) 4%, transparent);
+  border: var(--glass-border);
+  transition: all var(--transition-normal);
+}
+
+.stat-item:hover {
+  border: var(--glass-border-hover);
+  transform: translateY(-1px);
+}
+
+.stat-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1;
+}
+
+.stat-value.completed {
+  color: var(--color-success);
+}
+
+.stat-value.active {
+  color: var(--brand-primary);
+}
+
+.stat-value.high {
+  color: var(--color-error);
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-top: 6px;
+  letter-spacing: 0.02em;
+}

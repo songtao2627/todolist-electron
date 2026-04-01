@@ -1,0 +1,156 @@
+/* Settings Panel styles */
+
+.settings-screen {
+  /* 继承 secondary-screen 样式 */
+}
+
+.settings-section {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  min-height: fit-content;
+}
+
+.settings-card {
+  border-radius: var(--radius-bento);
+}
+
+.settings-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.settings-intro {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.settings-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.settings-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+}
+
+.settings-item__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.settings-item__title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+.settings-item__actions {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.settings-action-btn {
+  padding: 4px 12px;
+  font-size: 0.8rem;
+}
+
+.settings-path {
+  font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
+  font-size: 0.85rem;
+  color: var(--text-main);
+  background: var(--bg-task-item);
+  padding: 8px 12px;
+  border-radius: var(--radius-task);
+  word-break: break-all;
+  border: var(--glass-border);
+}
+
+.settings-hint {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.settings-help {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.settings-help p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.settings-actions-card {
+  border-radius: var(--radius-bento);
+}
+
+.settings-exit-copy {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.settings-loading {
+  text-align: center;
+  padding: var(--space-lg);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.detail-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+}
+
+.detail-actions .btn {
+  flex: 0 0 auto;
+  min-width: 112px;
+  padding: 10px 16px;
+  font-size: 0.9rem;
+}
+
+.detail-actions .btn-primary {
+  margin-left: auto;
+}
+
+.settings-exit-copy {
+  flex: 1;
+  min-width: 0;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+/* 响应式 */
+@media (max-width: 480px) {
+  .settings-item__header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .settings-item__actions {
+    width: 100%;
+  }
+
+  .settings-action-btn {
+    flex: 1;
+  }
+}

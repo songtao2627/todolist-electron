@@ -1,0 +1,93 @@
+/* TodoList — 设计令牌（极光玻璃） */
+
+:root {
+  /* 品牌强调色 (极光渐变) */
+  --brand-primary: #8e2de2;
+  --brand-secondary: #4a00e0;
+  --brand-gradient: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
+
+  /* 玻璃拟态基础层 (Light Mode) */
+  --bg-app: rgba(255, 255, 255, 0.4);
+  --bg-titlebar: rgba(255, 255, 255, 0.72);
+  --bg-bento-card: rgba(255, 255, 255, 0.6);
+  --bg-task-item: rgba(255, 255, 255, 0.5);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.5);
+  --glass-border-hover: 1px solid rgba(255, 255, 255, 0.9);
+
+  /* 文字颜色 */
+  --text-main: #1a1a1c;
+  --text-muted: #6b6b70;
+  --text-inverse: #ffffff;
+
+  /* 圆角规范 */
+  --radius-app: 24px;
+  --radius-bento: 20px;
+  --radius-task: 12px;
+  --radius-pill: 99px;
+
+  /* 阴影 */
+  --shadow-bento: 0 8px 32px rgba(0, 0, 0, 0.04);
+  --shadow-float: 0 12px 48px rgba(74, 0, 224, 0.15);
+
+  /* 动效 */
+  --transition-spring: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+  --transition-smooth: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --transition-fast: 150ms ease;
+  --transition-normal: 200ms ease;
+
+  /* 扩展：模糊与间距（供布局与 backdrop 使用） */
+  --glass-blur: 18px;
+  --glass-blur-lg: 28px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+
+  /* 无框窗口自定义标题栏总高度（含底部分隔线，与 .app-titlebar 同步） */
+  --app-titlebar-height: 43px;
+
+  /* 优先级（在浅色卡片上保持可读） */
+  --priority-low-bg: rgba(34, 197, 94, 0.14);
+  --priority-low-color: #15803d;
+  --priority-low-border: rgba(34, 197, 94, 0.35);
+  --priority-medium-bg: rgba(234, 179, 8, 0.16);
+  --priority-medium-color: #a16207;
+  --priority-medium-border: rgba(234, 179, 8, 0.35);
+  --priority-high-bg: rgba(239, 68, 68, 0.14);
+  --priority-high-color: #b91c1c;
+  --priority-high-border: rgba(239, 68, 68, 0.35);
+
+  --color-success: #22c55e;
+  --color-error: #ef4444;
+  --color-warning: #eab308;
+
+  /* 对话框/遮罩用深底（浮在内容之上） */
+  --dialog-surface: linear-gradient(145deg, rgba(32, 32, 38, 0.97), rgba(22, 22, 28, 0.98));
+  --overlay-scrim: rgba(12, 12, 18, 0.55);
+}
+
+/* 深色模式：给 html 加 class="dark" 或与系统偏好同步 */
+.dark {
+  --bg-app: rgba(20, 20, 22, 0.5);
+  --bg-titlebar: rgba(28, 28, 32, 0.78);
+  --bg-bento-card: rgba(40, 40, 45, 0.4);
+  --bg-task-item: rgba(60, 60, 65, 0.3);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.08);
+  --glass-border-hover: 1px solid rgba(255, 255, 255, 0.2);
+
+  --text-main: #f2f2f5;
+  --text-muted: #9e9ea5;
+
+  --priority-low-color: #86efac;
+  --priority-medium-color: #fde047;
+  --priority-high-color: #fca5a5;
+  --priority-low-bg: rgba(34, 197, 94, 0.15);
+  --priority-medium-bg: rgba(234, 179, 8, 0.15);
+  --priority-high-bg: rgba(239, 68, 68, 0.15);
+  --priority-low-border: rgba(34, 197, 94, 0.25);
+  --priority-medium-border: rgba(234, 179, 8, 0.25);
+  --priority-high-border: rgba(239, 68, 68, 0.25);
+
+  --shadow-bento: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
